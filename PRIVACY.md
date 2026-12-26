@@ -13,7 +13,7 @@ The scope is broader than the two requests the app makes. Treat the secret and t
 
 The phone keeps credentials and the current token encrypted using AES-GCM with an Android Keystore key. App-private preferences also hold the **last selected device record in plain text**, including device name, MAC, group details if supplied, sensor values and timestamp. The app stores the latest sync error. Android backup is disabled in the manifest. The launcher can show readings to anyone who can see your home screen.
 
-Use **Удалить данные с телефона** in the app to clear the local credentials, cached record and error. The operation does not remove devices from your account or revoke credentials at Qingping. Revoke exposed keys separately on the developer platform.
+Use **Remove local data** in the app to clear the local credentials, cached record and error. The operation does not remove devices from your account or revoke credentials at Qingping. Revoke exposed keys separately on the developer platform.
 
 ## Данные и конфиденциальность
 

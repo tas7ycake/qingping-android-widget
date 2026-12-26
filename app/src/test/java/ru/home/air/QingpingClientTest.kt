@@ -51,7 +51,7 @@ class QingpingClientTest {
 
     @Test fun unauthorizedCachedTokenRenewsOnce() {
         cached()
-        replies.add { throw Problem("unauthorized", 401) }
+        replies.add { throw Problem(R.string.access, 401) }
         issue()
         replies.add { response }
         client.fetch(auth)
@@ -60,14 +60,14 @@ class QingpingClientTest {
 
     @Test fun noRetryLoopAfterInvalidNewToken() {
         issue()
-        replies.add { throw Problem("unauthorized", 401) }
+        replies.add { throw Problem(R.string.access, 401) }
         assertEquals(401, assertThrows(Problem::class.java) { client.fetch(auth) }.code)
         assertEquals(2, calls.size)
     }
 
     @Test fun rateLimitDoesNotTriggerMoreRequests() {
         cached()
-        replies.add { throw Problem("limited", 429) }
+        replies.add { throw Problem(R.string.limit, 429) }
         assertEquals(429, assertThrows(Problem::class.java) { client.fetch(auth) }.code)
         assertEquals(1, calls.size)
     }

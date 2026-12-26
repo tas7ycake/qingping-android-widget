@@ -5,7 +5,7 @@ import java.net.URL
 import java.util.Base64
 import javax.net.ssl.HttpsURLConnection
 
-class Problem(val reason: String, val code: Int = 0) : Exception(reason)
+class Problem(val reason: Int, val code: Int = 0) : Exception("Qingping HTTP $code")
 
 object Qingping {
     private val client = QingpingClient(::request)
@@ -28,11 +28,11 @@ object Qingping {
             }
             val code = c.responseCode
             if (code !in 200..299) throw Problem(when (code) {
-                401,403 -> "Проверь ключи и доступ к API"
-                400 -> if (form != null) "Проверь App Key и App Secret" else "Ошибка параметров запроса"
-                408 -> "Проверь время телефона"
-                429 -> "Лимит запросов. Повтори позже"
-                else -> "Ошибка Qingping ($code)"
+                401,403 -> R.string.access
+                400 -> if (form != null) R.string.keys else R.string.params
+                408 -> R.string.clock
+                429 -> R.string.limit
+                else -> R.string.api_error
             }, code)
             return JSONObject(c.inputStream.bufferedReader().use { it.readText() })
         } finally { c.disconnect() }
@@ -51,7 +51,7 @@ internal class QingpingClient(
             "Basic " + Base64.getEncoder().encodeToString(basic.toByteArray()),
             "grant_type=client_credentials&scope=device_full_access")
         val token = response.getString("access_token")
-        if (token.isBlank()) throw Problem("Пустой токен Qingping")
+        if (token.isBlank()) throw Problem(R.string.empty_token)
         credentials.put("token", token).put("expiry", now() +
             (response.optLong("expires_in",7200) - 120)*1000)
         return token
@@ -63,7 +63,7 @@ internal class QingpingClient(
         fun get(access: String): List<Reading> {
             val url = "https://apis.cleargrass.com/v1/apis/devices?limit=50&timestamp=" + now()
             return readings(request(url, "Bearer $access", null)).ifEmpty {
-                throw Problem("Нет датчиков в аккаунте")
+                throw Problem(R.string.no_sensor)
             }
         }
         return try { get(bearer) } catch(e: Problem) {

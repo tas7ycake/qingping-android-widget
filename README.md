@@ -1,12 +1,18 @@
-# Qingping Android Widget
+# AirTile · Qingping Android Widget
 
 [Русский](README.ru.md) · [Testing](docs/testing.md) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md)
 
 Check **CO₂, temperature, humidity and battery level** from your Android home screen. Tap the refresh arrow for the latest cloud reading, or the card to see when the sensor took it.
 
-![Light and dark widget previews showing 684 ppm and 932 ppm on sample readings](docs/images/themes.png)
+**Русский**
 
-*Design previews with simulated readings. The widget follows your system colors. The app interface is in Russian.*
+![Russian widget in light and dark themes](docs/images/themes.png)
+
+**English**
+
+![English widget in light and dark themes](docs/images/themes-en.png)
+
+*Illustrations with sample readings. AirTile follows the system language and theme. English is the fallback language.*
 
 **Android 12+** · Kotlin · RemoteViews · Material You · Qingping Open API
 
@@ -14,12 +20,12 @@ Check **CO₂, temperature, humidity and battery level** from your Android home 
 
 This unofficial app targets the **Qingping CO₂ & Temp & RH Monitor**. You need a device already reporting to your Qingping IoT account, an internet connection and your own API credentials. Other devices may expose different measurements.
 
-1. [Build the app](#build-from-source) and install it. Open **Микроклимат**.
+1. [Build the app](#build-from-source) and install it. Open **AirTile**.
 2. Sign in to the [Qingping Developer Platform](https://developer.qingping.co/) with the same account. Open the profile menu → **Permission Management** and obtain an App Key and App Secret.
-3. Enter them on your phone. Tap **Подключить датчик** and select a device if prompted.
-4. Tap **Добавить виджет**, or long-press the home screen → Widgets → **Микроклимат**. Allow **4 × 2** cells.
+3. Enter them on your phone. Tap **Connect sensor** and select a device if prompted.
+4. Tap **Add widget**, or long-press the home screen → Widgets → **AirTile**. Allow **4 × 2** cells.
 
-The app reads the first 50 devices in the account. All widget instances follow the same selected sensor. To switch, choose **Сменить подключение** and enter the credentials again.
+The app reads the first 50 devices in the account. All widget instances follow the same selected sensor. To switch, choose **Change connection** and enter the credentials again.
 
 ## Reading the widget
 

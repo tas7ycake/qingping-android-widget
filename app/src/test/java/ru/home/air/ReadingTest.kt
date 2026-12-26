@@ -13,10 +13,13 @@ class ReadingTest {
 
     @Test fun formatting() {
         val x=Reading(sample())
-        assertEquals("23,4°",x.temp)
+        assertEquals("23,4°",x.temperature(java.util.Locale.forLanguageTag("ru-RU")))
         assertEquals("46%",x.rh)
         assertEquals("86%",x.charge)
         assertEquals("Дом",x.name)
+    }
+    @Test fun englishTemperature() {
+        assertEquals("23.4°", Reading(sample()).temperature(java.util.Locale.US))
     }
     @Test fun boundaries() {
         listOf(799 to Air.GOOD,800 to Air.WARN,1199 to Air.WARN,1200 to Air.HIGH)
@@ -29,7 +32,7 @@ class ReadingTest {
     @Test fun millisecondTime() = assertEquals(Air.GOOD,Reading(sample(at=now*1000)).air(now))
     @Test fun noMeasurements() {
         val blank=Reading(JSONObject())
-        assertEquals("—",blank.temp)
+        assertEquals("—",blank.temperature(java.util.Locale.US))
         assertEquals("—",blank.charge)
         assertEquals(Air.UNKNOWN,blank.air(now))
         assertEquals(Air.UNKNOWN,Reading(sample(0)).air(now))

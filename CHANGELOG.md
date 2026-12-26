@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.1.1 · Unreleased
+## 0.1.2 · AirTile
+
+- English and Russian UI, with English fallback.
+- Refresh the widget on system language changes and format readings and dates by locale.
+
+## 0.1.1
 
 - Added English and Russian documentation, illustrated previews and a device test plan.
 - Added automated Android builds, JVM tests for token handling and Python checks for API response compatibility.

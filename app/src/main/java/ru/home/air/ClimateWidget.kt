@@ -23,7 +23,8 @@ class ClimateWidget : AppWidgetProvider() {
     }
     override fun onDisabled(c: Context) { cancel(c) }
     override fun onReceive(c: Context, intent: Intent) {
-        if (intent.action == UPDATE) sync(c) else super.onReceive(c,intent)
+        if (intent.action == Intent.ACTION_LOCALE_CHANGED) draw(c)
+        else if (intent.action == UPDATE) sync(c) else super.onReceive(c,intent)
     }
     companion object {
         private fun jobs(c: Context) = c.getSystemService(JobScheduler::class.java)
@@ -50,16 +51,16 @@ class ClimateWidget : AppWidgetProvider() {
             val air = reading?.air()
             val error = store.error
             val status = when {
-                !store.connected -> "Настроить датчик"
-                busy -> "Обновление…"
-                error != null -> "Сбой обновления"
-                else -> air?.title ?: "Нет данных"
+                !store.connected -> c.getString(R.string.setup)
+                busy -> c.getString(R.string.updating)
+                error != null -> c.getString(R.string.sync_fail)
+                else -> air?.let { c.getString(it.title) } ?: c.getString(R.string.no_data)
             }
             val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
             val setup = PendingIntent.getActivity(c,0,Intent(c, Setup::class.java),flags)
             val refresh = PendingIntent.getBroadcast(c,1,Intent(c, ClimateWidget::class.java).setAction(UPDATE),flags)
             fun view(layout: Int) = RemoteViews(c.packageName,layout).apply {
-                setTextViewText(R.id.temp,reading?.temp ?: "—")
+                setTextViewText(R.id.temp,reading?.temperature(c.resources.configuration.locales[0]) ?: "—")
                 setTextViewText(R.id.rh,reading?.rh ?: "—")
                 setTextViewText(R.id.ppm,reading?.co2?.toString() ?: "—")
                 setTextViewText(R.id.charge,reading?.charge ?: "—")

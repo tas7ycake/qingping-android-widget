@@ -4,13 +4,13 @@ import org.json.JSONObject
 import java.util.Locale
 import kotlin.math.roundToInt
 
-enum class Air(val title: String, val color: Int) {
-    GOOD("Воздух в норме", 0xff4b9b48.toInt()),
-    WARN("Стоит проветрить", 0xffdeb021.toInt()),
-    HIGH("Пора проветрить", 0xffdf4949.toInt()),
-    STALE("Данные устарели", 0xff90969c.toInt()),
-    OFFLINE("Датчик офлайн", 0xff90969c.toInt()),
-    UNKNOWN("Нет данных CO₂", 0xff90969c.toInt())
+enum class Air(val title: Int, val color: Int) {
+    GOOD(R.string.good, 0xff4b9b48.toInt()),
+    WARN(R.string.warn, 0xffdeb021.toInt()),
+    HIGH(R.string.high, 0xffdf4949.toInt()),
+    STALE(R.string.stale, 0xff90969c.toInt()),
+    OFFLINE(R.string.offline, 0xff90969c.toInt()),
+    UNKNOWN(R.string.unknown, 0xff90969c.toInt())
 }
 
 class Reading(val device: JSONObject) {
@@ -25,7 +25,7 @@ class Reading(val device: JSONObject) {
     }
     val observed = number("timestamp")?.toLong()?.let { if (it > 100000000000L) it/1000 else it } ?: 0L
     val co2 = number("co2")?.takeIf { it > 0 }?.roundToInt()
-    val temp = number("temperature")?.let { String.format(Locale.FRANCE, "%.1f°", it) } ?: "—"
+    fun temperature(locale: Locale) = number("temperature")?.let { String.format(locale, "%.1f°", it) } ?: "—"
     val rh = percent("humidity")
     val charge = percent("battery")
     private fun percent(key: String) = number(key)?.takeIf { it in 0.0..100.0 }

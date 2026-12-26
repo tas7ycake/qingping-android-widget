@@ -44,7 +44,7 @@ The live check is skipped by default and in CI. It verifies API compatibility, n
 | --- | --- |
 | First launch, invalid credentials | Clear error, no saved connection. |
 | Multiple devices | Selection uses the same device after refresh and restart. |
-| Home screen, 4 × 2 | Russian labels, no timestamp on the card, battery at right. Tap the card for measurement time. |
+| Home screen, 4 × 2 | Localized Russian or English labels, no timestamp on the card, battery at right. Tap the card for measurement time. |
 | Day/night, wallpaper and widget resize | Colors follow the system. The shortest layout hides icons. Check for clipped text. |
 | Manual sync | The refresh arrow requests cloud data. Compare the reading time with Qingping IoT. |
 | Airplane mode and recovery | Last values stay visible with a grey indicator after a failed request. A successful refresh clears the error. |
@@ -52,3 +52,7 @@ The live check is skipped by default and in CI. It verifies API compatibility, n
 | Clear data | The widget returns to setup. Qingping IoT still lists the device. |
 
 Record device, OS, launcher, app version and outcome. These are instructions for a tester, not a claim that the checks have passed.
+
+## Locale switch on device
+
+On a phone with English (US) as the system language, check the launcher label AirTile, connection form, error prompts, preview, live widget and detail screen. With a 23.4 °C sample, expect "Home climate" and "23.4°". Switch to Russian with the widget in place. Expect "Микроклимат дома" and "23,4°" without re-entering credentials. Check both day and night themes, missing readings, and an offline refresh. User-defined sensor names stay unchanged.

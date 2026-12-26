@@ -87,7 +87,7 @@ class Setup : Activity() {
     }
     private fun <T> task(block: ()->T, done: (T)->Unit) {
         lock(true)
-        feedback.text="Подождите…"
+        feedback.text=getString(R.string.wait)
         io.execute {
             val result=runCatching(block)
             runOnUiThread {
@@ -95,7 +95,7 @@ class Setup : Activity() {
                     lock(false)
                     feedback.text=""
                     result.onSuccess(done).onFailure {
-                        feedback.text=if(it is Exception) message(it) else "Ошибка подключения"
+                        feedback.text=if(it is Exception) getString(message(it)) else getString(R.string.connection_error)
                     }
                 }
             }
@@ -111,32 +111,32 @@ class Setup : Activity() {
     private fun screen(change: Boolean=false) {
         body.removeAllViews()
         controls.clear()
-        label("Микроклимат дома",28,0)
+        label(getString(R.string.widget_title),28,0)
         val r=store.current
         if (!change && r != null && store.connected) {
             label(r.name,20,20)
-            label("${r.temp}    ${r.rh}    ${r.co2 ?: "—"} ppm",24)
-            label(store.error ?: r.air().title)
-            val date=if(r.observed>0) DateTimeFormatter.ofPattern("dd.MM · HH:mm")
+            label("${r.temperature(resources.configuration.locales[0])}    ${r.rh}    ${r.co2 ?: "—"} ppm",24)
+            label(getString(store.error ?: r.air().title))
+            val date=if(r.observed>0) DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.SHORT).withLocale(resources.configuration.locales[0])
                 .withZone(ZoneId.systemDefault()).format(Instant.ofEpochSecond(r.observed)) else "—"
-            label("Измерение $date   ·   Заряд ${r.charge}",14)
+            label(getString(R.string.detail, date, r.charge),14)
             val manager=AppWidgetManager.getInstance(this)
             val component=ComponentName(this,ClimateWidget::class.java)
-            button("Добавить виджет",true) {
+            button(getString(R.string.pin),true) {
                 if (!manager.isRequestPinAppWidgetSupported || !manager.requestPinAppWidget(component,null,null))
-                    feedback.text="Удерживай рабочий стол → Виджеты → Микроклимат."
+                    feedback.text=getString(R.string.pin_hint)
             }
-            button("Обновить показания") {
+            button(getString(R.string.refresh)) {
                 task({
                     try { store.refresh() }
                     catch(e: Exception) { store.fail(message(e)) }
                     ClimateWidget.draw(this)
                 }) { screen() }
             }
-            button("Сменить подключение") { screen(true) }
-            button("Удалить данные с телефона") {
-                AlertDialog.Builder(this).setMessage("Удалить ключи и показания с телефона? Датчик останется в Qingping.")
-                    .setNegativeButton("Отмена",null).setPositiveButton("Удалить") { _,_ ->
+            button(getString(R.string.change)) { screen(true) }
+            button(getString(R.string.erase)) {
+                AlertDialog.Builder(this).setMessage(getString(R.string.confirm))
+                    .setNegativeButton(getString(R.string.cancel),null).setPositiveButton(getString(R.string.delete)) { _,_ ->
                         task({
                             ClimateWidget.cancel(this)
                             store.clear()
@@ -145,30 +145,30 @@ class Setup : Activity() {
                     }.show()
             }
             feedback=label("")
-            label("Индикатор CO₂",18)
-            label("До 800 ppm — зелёный\n800–1199 ppm — жёлтый\nОт 1200 ppm — красный\nСерый — нет свежих данных",14)
+            label(getString(R.string.legend),18)
+            label(getString(R.string.thresholds),14)
         } else {
-            label("Подключение Qingping",20,22)
-            label("Введи ключи из раздела Permission Management на developer.qingping.co. Они хранятся на телефоне в зашифрованном виде.",15)
+            label(getString(R.string.connect_title),20,22)
+            label(getString(R.string.instructions),15)
             val key=field("App Key")
             val secret=field("App Secret")
-            button("Подключить датчик",true) {
+            button(getString(R.string.connect),true) {
                 val k=key.text.toString().trim()
                 val s=secret.text.toString().trim()
                 if(k.isBlank() || s.isBlank()) {
-                    feedback.text="Заполни оба поля"
+                    feedback.text=getString(R.string.required)
                 } else {
                     val auth=JSONObject().put("key",k).put("secret",s)
                     task({ Qingping.fetch(auth) }) { list ->
                         if (list.size==1) keep(auth,list.first())
-                        else AlertDialog.Builder(this).setTitle("Выбери датчик")
+                        else AlertDialog.Builder(this).setTitle(getString(R.string.select))
                             .setItems(list.map { "${it.name} · ${it.id.takeLast(4)}" }.toTypedArray())
                             { _,i -> keep(auth,list[i]) }.show()
                     }
                 }
             }
             feedback=label("")
-            if(change) button("Отмена") { screen() }
+            if(change) button(getString(R.string.cancel)) { screen() }
         }
     }
 }
