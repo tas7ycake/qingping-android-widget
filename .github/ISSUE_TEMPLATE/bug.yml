@@ -1,0 +1,41 @@
+name: Bug report / Ошибка
+description: Report a reproducible problem with the app or widget.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Russian is welcome. Never paste credentials, MAC addresses or raw API responses.
+        Не публикуй ключи, MAC-адреса, токены и полные ответы API.
+  - type: input
+    id: version
+    attributes:
+      label: App version / Версия приложения
+      placeholder: 0.1.1
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Phone, Android version, launcher and sensor model / Окружение
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Шаги воспроизведения
+      description: For layout issues include grid size, widget size, font scale and theme.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result / Ожидаемый результат
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result / Фактический результат
+      description: Only attach cropped, anonymized screenshots.
+    validations:
+      required: true

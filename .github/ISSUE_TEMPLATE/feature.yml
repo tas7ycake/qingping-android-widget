@@ -1,0 +1,15 @@
+name: Feature request / Предложение
+description: Describe an improvement to the widget.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you solving? / Какую задачу нужно решить?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested behavior / Как это должно работать?
+    validations:
+      required: true
