@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/panel</item>
+        <item name="android:colorAccent">@color/ink</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+    <color name="panel">@android:color/system_accent1_900</color>
+    <color name="ink">@android:color/system_neutral2_100</color>
+    <color name="line">@android:color/system_accent1_700</color>
+</resources>

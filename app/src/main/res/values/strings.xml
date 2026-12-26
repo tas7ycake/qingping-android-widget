@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Микроклимат</string>
+    <string name="widget_title">Микроклимат дома</string>
+    <string name="temperature">Температура</string>
+    <string name="humidity">Влажность</string>
+    <string name="co2">CO₂ · ppm</string>
+    <string name="refresh">Обновить показания</string>
+    <string name="unavailable">—</string>
+    <string name="setup">Настроить датчик</string>
+    <string name="sample_temp">23,4°</string>
+    <string name="sample_rh">46%</string>
+    <string name="sample_co2">684</string>
+    <string name="sample_battery">86%</string>
+    <string name="sample_status">Воздух в норме</string>
+    <string name="dot">●</string>
+</resources>

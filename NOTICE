@@ -1,0 +1,8 @@
+Qingping Android Widget is an independent community project.
+Qingping is used to identify compatible hardware and services.
+
+The Gradle Wrapper (gradlew, gradlew.bat and gradle/wrapper/gradle-wrapper.jar)
+comes from Gradle 8.10.2. See docs/gradle-LICENSE.txt and docs/gradle-NOTICE.txt.
+The Kotlin standard library is distributed under Apache License 2.0.
+See https://github.com/JetBrains/kotlin/blob/v2.0.21/license/LICENSE.txt.
+Third-party software remains subject to its own terms.
