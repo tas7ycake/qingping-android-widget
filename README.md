@@ -1,69 +1,60 @@
-# AirTile · Qingping Android Widget
+# AirTile for Qingping
 
-[Русский](README.ru.md) · [Testing](docs/testing.md) · [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md)
+[Русская версия](README.ru.md) · [Download the APK](https://github.com/tas7ycake/qingping-android-widget/releases/latest) · Android 12+
 
-Check **CO₂, temperature, humidity and battery level** from your Android home screen. Tap the refresh arrow for the latest cloud reading, or the card to see when the sensor took it.
+I wanted to see the CO₂ level at home without opening Qingping IoT every time. AirTile puts it on the Android home screen alongside temperature, humidity and the sensor’s battery level.
 
-**Русский**
+I built it for the **Qingping CO₂ & Temp & RH Monitor**. It reads from the Qingping cloud, so you’ll need internet access and your own Qingping API keys.
 
-![Russian widget in light and dark themes](docs/images/themes.png)
+![AirTile in Russian, light and dark themes](docs/images/themes.png)
 
-**English**
+![AirTile in English, light and dark themes](docs/images/themes-en.png)
 
-![English widget in light and dark themes](docs/images/themes-en.png)
+*Previews with sample readings. AirTile follows the system theme and uses Russian if your phone is set to Russian, English otherwise.*
 
-*Illustrations with sample readings. AirTile follows the system language and theme. English is the fallback language.*
+## Set up the widget
 
-**Android 12+** · Kotlin · RemoteViews · Material You · Qingping Open API
+1. Check that you can see recent readings in **Qingping IoT**.
+2. Sign in to [Qingping Developer](https://developer.qingping.co/) with the same account. Open **Permission Management** in the profile menu to get your **App Key** and **App Secret**.
+3. Install the APK and open AirTile. Enter both keys, tap **Connect sensor** and choose your device if prompted.
+4. Tap **Add widget** or long-press the home screen and choose **Widgets → AirTile**. The full layout takes **4 × 2** cells.
 
-## Getting started
+AirTile loads the first 50 devices. All copies of the widget show the same sensor. To switch sensors, tap **Change connection** and enter your keys again.
 
-This unofficial app targets the **Qingping CO₂ & Temp & RH Monitor**. You need a device already reporting to your Qingping IoT account, an internet connection and your own API credentials. Other devices may expose different measurements.
+## Why hasn’t the reading changed?
 
-1. [Build the app](#build-from-source) and install it. Open **AirTile**.
-2. Sign in to the [Qingping Developer Platform](https://developer.qingping.co/) with the same account. Open the profile menu → **Permission Management** and obtain an App Key and App Secret.
-3. Enter them on your phone. Tap **Connect sensor** and select a device if prompted.
-4. Tap **Add widget**, or long-press the home screen → Widgets → **AirTile**. Allow **4 × 2** cells.
+The **arrow** fetches the latest reading from Qingping. It can’t trigger a new measurement. If the sensor uploads every 10 minutes and last sent data at 10:00, a refresh at 10:05 will show the same numbers. Tap the **card** to check the measurement time or see a sync error.
 
-The app reads the first 50 devices in the account. All widget instances follow the same selected sensor. To switch, choose **Change connection** and enter the credentials again.
+With a widget on the home screen, AirTile requests updates about every 15 minutes. Android can delay them to save power. If a request fails, the last values stay on screen.
 
-## Reading the widget
+## What the dot means
 
-| Dot | CO₂ reading or status |
-| --- | --- |
-| 🟢 | Below 800 ppm |
-| 🟡 | 800–1,199 ppm |
-| 🔴 | 1,200 ppm or higher |
-| ⚪ | Updating, missing CO₂, stale data, offline sensor or sync error |
+The colour depends only on CO₂.
 
-The dot reflects CO₂ only. These thresholds are display conventions. A dash means that the value is unavailable.
+| Green | Yellow | Red |
+| --- | --- | --- |
+| Below 800 ppm | 800–1,199 ppm | 1,200 ppm or more |
 
-Android schedules a refresh approximately every 15 minutes while a widget is installed. Power saving can delay it. Manual refresh reads the cloud and does not trigger a new measurement. The last values stay visible after a network error. On refresh the widget marks data as stale after 45 minutes or twice the reported upload interval, whichever is longer.
+A grey dot means a refresh is in progress or there’s no current CO₂ reading. On refresh, AirTile treats a reading as stale after 45 minutes or two sensor upload intervals, whichever is longer.
 
-## Build from source
+## API access
 
-Use JDK 17, Android SDK Platform 35 and Build Tools 34.0.0. Open the repository root in Android Studio or set `ANDROID_HOME` and run the wrapper from that directory.
+AirTile requests `device_full_access` but only reads the device list and readings. The phone contacts Qingping directly. [How AirTile stores keys and readings](PRIVACY.md)
 
-| Platform | Command |
-| --- | --- |
-| Windows PowerShell | `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug` |
-| macOS / Linux | `./gradlew :app:testDebugUnitTest :app:assembleDebug` |
+<details>
+<summary>Build and test locally</summary>
 
-Install `app/build/outputs/apk/debug/app-debug.apk` on your own test device. Switching signing keys requires uninstalling the previous build and reconnecting your account. No Qingping secrets are needed for the build or the automated offline checks.
+Use JDK 17, Android SDK Platform 35 and Build Tools 34.0.0. Set `ANDROID_HOME` and run the command from the repository root. Offline tests need no Qingping credentials.
 
-## Troubleshooting
+- Windows PowerShell — `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug`
+- macOS / Linux — `./gradlew :app:testDebugUnitTest :app:assembleDebug`
 
-- **Login fails** — verify the developer account, both keys and automatic phone time. Do not send keys in an issue.
-- **No new values** — compare the measurement time in the app with Qingping IoT. Check the sensor’s connection and upload interval.
-- **Refresh fails** — tap the card to read the error, restore connectivity, then try the arrow again.
-- **Icons disappear** — increase the widget height. The shortest layout keeps only the values and labels.
+Output — `app/build/outputs/apk/debug/app-debug.apk`. The debug and release builds use different signing keys. Switching between them requires uninstalling the app and connecting the sensor again.
 
-## Development
+[Tests and device checklist](docs/testing.md) · [CI workflow](.github/workflows/ci.yml) · [Release guide](docs/release.md) · [Contributing](CONTRIBUTING.md)
 
-[CI](.github/workflows/ci.yml) builds a debug APK, runs JVM tests with a simulated API transport, and checks example payloads with Pytest. [Testing](docs/testing.md) covers reports, an optional live check and the device checklist.
+</details>
 
-The phone talks directly to Qingping through [OAuth](https://developer.qingping.co/cloud-to-cloud/oauth) and the [device list API](https://developer.qingping.co/cloud-to-cloud/open-apis). The requested scope is `device_full_access`. The app uses it only to read devices. Review [data handling](PRIVACY.md) before connecting.
+[Changelog](CHANGELOG.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
 
-[Release guide](docs/release.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE)
-
-Independent project. No affiliation with or endorsement by Qingping.
+AirTile is an independent project, unaffiliated with Qingping.
